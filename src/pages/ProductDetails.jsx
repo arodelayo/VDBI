@@ -457,7 +457,6 @@ export default function ProductDetails() {
             {/* Description du modèle */}
             <div className="mt-8 rounded-2xl border border-gray-100 bg-gray-50/50 p-6 space-y-4">
               <h3 className="font-semibold text-gray-900 text-sm flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#990006]" />
                 <span>{t("about_this_pair")}</span>
               </h3>
               <p className="text-xs sm:text-sm font-light text-gray-600 leading-relaxed">

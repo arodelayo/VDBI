@@ -804,6 +804,126 @@ const productDefinitions = [
     ],
     available: true,
     isNew: false,
+  },
+
+  {
+    id: 40,
+    name: "Crocs Spiderman Red Black",
+    brand: "Crocs",
+    color: "Red/Black",
+    price: 15000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Crocs-Spiderman-red-black",
+    imageOrder: [
+      "1.png",
+      
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 41,
+    name: "Crocs Spiderman Full Black",
+    brand: "Crocs",
+    color: "Blue/Black",
+    price: 15000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Crocs-Spiderman-full-black",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 42,
+    name: "Crocs Spiderman Blue Red",
+    brand: "Crocs",
+    color: "Red/Blue",
+    price: 15000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Crocs-Spiderman-blue-red",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 43,
+    name: "Crocs Spiderman Black White",
+    brand: "Crocs",
+    color: "Black/White",
+    price: 15000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Crocs-Spiderman-black-white",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 44,
+    name: "Numeris Eclipse Jet",
+    brand: "Numeris",
+    color: "Jet",
+    price: 27000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Numeris-eclipse-jet",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 45,
+    name: "Numeris Eclipse Nero Black",
+    brand: "Numeris",
+    color: "Black",
+    price: 27000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Numeris-eclipse-nero-black",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
+  },
+
+  {
+    id: 46,
+    name: "Numeris Pigment Black White",
+    brand: "Numeris",
+    color: "Black/White",
+    price: 27000,
+    category: "Unisex",
+    quality: "Premium",
+    sizes: [41, 42, 43, 44, 45, 46, 47],
+    folder: "Numeris-pigment-black-white",
+    imageOrder: [
+      "1.png",
+    ],
+    available: true,
+    isNew: false,
   }
 
  
