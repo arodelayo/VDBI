@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { usePreferences } from "@/context/PreferencesContext";
 import Badge from "@/components/ui/Badge";
-import { calculateUsdPrice } from "@/config/pricing";
+import { isKkiapayEnabled } from "@/config/pricing";
 
 const SWIPE_THRESHOLD = 50;
 
@@ -59,7 +59,7 @@ export default function ProductDetails() {
   const [selectedSizes, setSelectedSizes] = useState([]);
   const zones = pricingConfig.DELIVERY_ZONES;
   const [selectedZone, setSelectedZone] = useState(zones[0]);
-  const isOnlinePaymentAvailable = false;
+  const isOnlinePaymentAvailable = isKkiapayEnabled;
   const [paymentMethod, setPaymentMethod] = useState("cash"); // 'momo' ou 'cash'
   const [form, setForm] = useState({
     nom: "",
@@ -81,18 +81,12 @@ export default function ProductDetails() {
   const sizeSelectorRef = useRef(null);
 
   // Mode de paiement & calcul des quantités
-  const isKkiapay = paymentMethod === "momo";
+  const isKkiapay = isOnlinePaymentAvailable && paymentMethod === "momo";
   const quantity = selectedSizes.length;
   const effectiveQty = quantity > 0 ? quantity : 1;
 
-  // Prix unitaire unifié dès la source partagée (identique de l'accueil au récapitulatif)
-  const unitPrice = product
-    ? isKkiapay
-      ? getProductPrice(product.price)
-      : currency === "USD"
-        ? calculateUsdPrice(product.price)
-        : product.price
-    : 0;
+  // Prix unitaire unifié dès la source partagée (majoré des frais Kkiapay uniquement si Kkiapay est activé et sélectionné)
+  const unitPrice = product ? getProductPrice(product.price, isKkiapay) : 0;
   const deliveryFee = currency === "USD" ? selectedZone.feeUsd : selectedZone.feeFcfa;
   const finalTotal = unitPrice * effectiveQty + deliveryFee;
 

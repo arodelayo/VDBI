@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import {
+  isKkiapayEnabled,
   PRICING_CONFIG,
   calculateUsdPrice,
   calculateKkiapayFee,
@@ -235,15 +236,14 @@ export function PreferencesProvider({ children }) {
     return translations[language]?.[key] || translations.FR[key] || key;
   };
 
-  const getProductPrice = (priceFcfa) => {
+  const getProductPrice = (priceFcfa, withKkiapayFee = false) => {
     if (!priceFcfa || priceFcfa <= 0) return 0;
-    // Intégration préalable de la compensation Kkiapay dès la source partagée
-    // pour garantir une cohérence parfaite entre l'accueil, la fiche produit et la commande
-    const priceWithFee = applyKkiapayFee(priceFcfa);
+    const effectivePrice =
+      isKkiapayEnabled && withKkiapayFee ? applyKkiapayFee(priceFcfa) : priceFcfa;
     if (currency === "USD") {
-      return calculateUsdPrice(priceWithFee);
+      return calculateUsdPrice(effectivePrice);
     }
-    return priceWithFee;
+    return effectivePrice;
   };
 
   const formatPrice = (amount) => {
@@ -263,6 +263,7 @@ export function PreferencesProvider({ children }) {
         calculateKkiapayFee,
         applyKkiapayFee,
         pricingConfig: PRICING_CONFIG,
+        isKkiapayEnabled,
         wishlist,
         toggleWishlist,
         isWishlisted,

@@ -10,6 +10,19 @@
  *   pour préserver intégralement la marge commerciale.
  */
 
+/**
+ * ============================================================================
+ * INTERRUPTEUR CENTRALISÉ KKIAPAY
+ * ----------------------------------------------------------------------------
+ * Passer `isKkiapayEnabled` de `false` à `true` le jour où votre compte
+ * Kkiapay est validé et activé.
+ * Ce seul paramètre pilote automatiquement :
+ *   1. La disponibilité de l'option paiement en ligne (MTN MoMo, Moov, Carte)
+ *   2. L'application des frais Kkiapay (+3 %) uniquement sur le paiement en ligne
+ * ============================================================================
+ */
+export const isKkiapayEnabled = false;
+
 export const PRICING_CONFIG = {
   // Base forfaitaire couvrant l'expédition internationale & la marge (80 $ et plus selon modèle)
   USD_BASE_SHIPPING_MARGIN: 55,
@@ -17,7 +30,7 @@ export const PRICING_CONFIG = {
   // Diviseur de conversion FCFA -> USD (taux de référence)
   USD_DIVISOR: 600,
 
-  // Pourcentage de frais Kkiapay à couvrir lors des règlements en ligne (3 % par défaut)
+  // Pourcentage de frais Kkiapay à couvrir lors des règlements en ligne (3 % par défaut lorsque Kkiapay est actif)
   KKIAPAY_FEE_PERCENT: 3,
 
   // Zones de livraison et barèmes tarifaires (FCFA et USD)
@@ -59,17 +72,18 @@ export function calculateUsdPrice(priceFcfa) {
 }
 
 /**
- * Calcule le montant des frais Kkiapay (ex: +3 %)
+ * Calcule le montant des frais Kkiapay (ex: +3 % lorsque isKkiapayEnabled est à true)
  */
 export function calculateKkiapayFee(amount, feePercent = PRICING_CONFIG.KKIAPAY_FEE_PERCENT) {
-  if (!feePercent || feePercent <= 0) return 0;
+  if (!isKkiapayEnabled || !feePercent || feePercent <= 0) return 0;
   return Math.round(amount * (feePercent / 100));
 }
 
 /**
- * Calcule le montant total avec frais Kkiapay inclus
+ * Calcule le montant total avec frais Kkiapay inclus (uniquement si isKkiapayEnabled est à true)
  */
 export function applyKkiapayFee(amount, feePercent = PRICING_CONFIG.KKIAPAY_FEE_PERCENT) {
+  if (!isKkiapayEnabled) return amount;
   return amount + calculateKkiapayFee(amount, feePercent);
 }
 
