@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { usePreferences } from "@/context/PreferencesContext";
 import Badge from "@/components/ui/Badge";
+import { calculateUsdPrice } from "@/config/pricing";
 
 const SWIPE_THRESHOLD = 50;
 
@@ -84,12 +85,22 @@ export default function ProductDetails() {
   const effectiveQty = quantity > 0 ? quantity : 1;
 
   // Prix unitaire unifié dès la source partagée (identique de l'accueil au récapitulatif)
-  const unitPrice = product ? getProductPrice(product.price) : 0;
+  const unitPrice = product
+    ? isKkiapay
+      ? getProductPrice(product.price)
+      : currency === "USD"
+        ? calculateUsdPrice(product.price)
+        : product.price
+    : 0;
   const deliveryFee = currency === "USD" ? selectedZone.feeUsd : selectedZone.feeFcfa;
   const finalTotal = unitPrice * effectiveQty + deliveryFee;
 
   // Montant effectif en FCFA (pour le widget Kkiapay et l'enregistrement Google Sheets)
-  const unitPriceFcfa = product ? applyKkiapayFee(product.price) : 0;
+  const unitPriceFcfa = product
+    ? isKkiapay
+      ? applyKkiapayFee(product.price)
+      : product.price
+    : 0;
   const finalTotalFcfa = unitPriceFcfa * effectiveQty + selectedZone.feeFcfa;
 
   // Toggle pointure (sélection / désélection au clic)
@@ -790,16 +801,10 @@ export default function ProductDetails() {
                     </div>
                   ) : (
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>{t("btn_confirm_cash")} ({formatPrice(finalTotal)})</span>
+                      <span>{t("btn_confirm_cash")}</span>
                     </div>
                   )}
                 </button>
-
-                <p className="text-center text-[11px] text-gray-400 flex items-center justify-center gap-1.5">
-                  <Lock className="h-3 w-3 text-emerald-600" />
-                  <span>{t("secure_order_note")}</span>
-                </p>
 
               </form>
 
