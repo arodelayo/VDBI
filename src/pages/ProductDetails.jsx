@@ -59,7 +59,8 @@ export default function ProductDetails() {
   const [selectedSizes, setSelectedSizes] = useState([]);
   const zones = pricingConfig.DELIVERY_ZONES;
   const [selectedZone, setSelectedZone] = useState(zones[0]);
-  const [paymentMethod, setPaymentMethod] = useState("momo"); // 'momo' ou 'cash'
+  const isOnlinePaymentAvailable = false;
+  const [paymentMethod, setPaymentMethod] = useState("cash"); // 'momo' ou 'cash'
   const [form, setForm] = useState({
     nom: "",
     whatsapp: "",
@@ -297,6 +298,11 @@ export default function ProductDetails() {
     setIsSubmitting(true);
 
     if (paymentMethod === "momo") {
+      if (!isOnlinePaymentAvailable) {
+        setPaymentMethod("cash");
+        setIsSubmitting(false);
+        return;
+      }
       // Option 1 : Paiement Kkiapay (avec compensation de commission pour marge nette préservée)
       try {
         openKkiapayWidget({
@@ -696,30 +702,59 @@ export default function ProductDetails() {
                     
                     {/* Option 1 : Kkiapay (MoMo, Moov, Carte) */}
                     <label
-                      className={`flex items-start gap-3.5 p-3.5 rounded-2xl border transition-all cursor-pointer ${
-                        paymentMethod === "momo"
-                          ? "border-[#990006] bg-[#990006]/5 shadow-xs"
-                          : "border-gray-200 bg-white hover:border-gray-300"
+                      aria-disabled={!isOnlinePaymentAvailable}
+                      className={`flex items-start gap-3.5 p-3.5 rounded-2xl border transition-all ${
+                        !isOnlinePaymentAvailable
+                          ? "border-gray-200 bg-gray-50/80 opacity-65 cursor-not-allowed select-none"
+                          : paymentMethod === "momo"
+                          ? "border-[#990006] bg-[#990006]/5 shadow-xs cursor-pointer"
+                          : "border-gray-200 bg-white hover:border-gray-300 cursor-pointer"
                       }`}
                     >
                       <input
                         type="radio"
                         name="paymentMethod"
                         value="momo"
-                        checked={paymentMethod === "momo"}
-                        onChange={() => setPaymentMethod("momo")}
-                        className="mt-1 h-4 w-4 text-[#990006] focus:ring-[#990006] cursor-pointer"
+                        checked={isOnlinePaymentAvailable && paymentMethod === "momo"}
+                        disabled={!isOnlinePaymentAvailable}
+                        onChange={() => {
+                          if (isOnlinePaymentAvailable) {
+                            setPaymentMethod("momo");
+                          }
+                        }}
+                        className={`mt-1 h-4 w-4 focus:ring-[#990006] ${
+                          !isOnlinePaymentAvailable
+                            ? "text-gray-400 cursor-not-allowed"
+                            : "text-[#990006] cursor-pointer"
+                        }`}
                       />
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-gray-900">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`text-xs font-bold ${
+                              !isOnlinePaymentAvailable ? "text-gray-500" : "text-gray-900"
+                            }`}
+                          >
                             {t("option_momo_title")}
                           </span>
-                          <CreditCard className="h-4 w-4 text-[#990006] shrink-0" />
+                          <CreditCard
+                            className={`h-4 w-4 shrink-0 ${
+                              !isOnlinePaymentAvailable ? "text-gray-400" : "text-[#990006]"
+                            }`}
+                          />
                         </div>
-                        <p className="mt-1 text-[11px] text-gray-500 font-light leading-snug">
+                        <p
+                          className={`mt-1 text-[11px] font-light leading-snug ${
+                            !isOnlinePaymentAvailable ? "text-gray-400" : "text-gray-500"
+                          }`}
+                        >
                           {t("option_momo_desc")}
                         </p>
+                        {!isOnlinePaymentAvailable && (
+                          <span className="mt-2 inline-block rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                            {t("option_momo_unavailable")}
+                          </span>
+                        )}
                       </div>
                     </label>
 
